@@ -1,0 +1,10 @@
+{
+  "name": "typing-site",
+  "private": true,
+  "description": "سایت آموزش تایپ ده‌انگشتی فارسی و انگلیسی",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "npm run build && node tests/lessons.test.js && node tests/features.test.js && python3 tests/check_site.py"
+  },
+  "devDependencies": { "jsdom": "^31.0.1" }
+}

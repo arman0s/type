@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="violet" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d4aff">
+<meta name="description" content="آموزش اصولی تایپ ده‌انگشتی فارسی و انگلیسی، مرحله‌به‌مرحله">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>تایپ ده‌انگشتی</title>
+<style>@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>
+*{box-sizing:border-box}
+:root{--h:270;--r:18px;font-family:'Vazirmatn',Tahoma,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[data-theme=ocean]{--h:200}[data-theme=forest]{--h:150}[data-theme=sunset]{--h:18}[data-theme=rose]{--h:335}[data-theme=gold]{--h:42}
+:root{--bg:hsl(var(--h) 40% 96%);--sf:hsl(0 0% 100%/.75);--tx:hsl(var(--h) 35% 14%);--mu:hsl(var(--h) 10% 42%);--ln:hsl(var(--h) 25% 84%);--ac:hsl(var(--h) 75% 46%);--ac2:hsl(calc(var(--h) + 45) 80% 52%);--on:#fff;--ok:#15803d;--er:#e11d48;--key:#fff}
+:root[data-mode=dark]{--bg:hsl(var(--h) 35% 7%);--sf:hsl(var(--h) 25% 14%/.72);--tx:hsl(var(--h) 25% 94%);--mu:hsl(var(--h) 12% 66%);--ln:hsl(var(--h) 22% 25%);--ac:hsl(var(--h) 90% 68%);--ac2:hsl(calc(var(--h) + 45) 90% 64%);--on:#111;--ok:#4ade80;--er:#fb7185;--key:hsl(var(--h) 22% 17%)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 420px at 90% -5%,hsl(var(--h) 90% 60%/.28),transparent),radial-gradient(520px 420px at 0% 100%,hsl(calc(var(--h) + 45) 90% 60%/.22),transparent)}
+.wrap{max-width:980px;margin:auto;padding:14px}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.5rem;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tools{display:flex;gap:8px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0;background:linear-gradient(135deg,hsl(var(--d) 85% 60%),hsl(calc(var(--d) + 45) 85% 60%))}
+.dot.on{outline:2px solid var(--tx);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:14px;backdrop-filter:blur(14px);margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,select,textarea{font:inherit;color:inherit}
+.chip,.ib{border:1px solid var(--ln);background:transparent;border-radius:99px;padding:6px 14px;cursor:pointer}
+.ib{padding:5px 10px;font-size:1.05rem}
+.chip.on,.main{background:linear-gradient(90deg,var(--ac),var(--ac2));color:var(--on);border-color:transparent;font-weight:600}
+.main{border-radius:99px;padding:8px 20px;cursor:pointer;border:0}
+select{background:var(--key);border:1px solid var(--ln);border-radius:10px;padding:5px}
+textarea{width:100%;min-height:70px;background:var(--key);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:1.7rem;color:var(--ac)}.stats span{color:var(--mu);font-size:.85rem}
+.pb{height:6px;background:var(--ln);border-radius:9px;margin:10px 0;overflow:hidden}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .2s}
+#tbox{font-size:calc(clamp(1.3rem,3.6vw,1.9rem)*var(--fs,1));line-height:2.3;height:6.9em;overflow:hidden;white-space:pre-wrap;user-select:none;padding:4px 8px;position:relative}
+#tbox span{color:var(--mu)}#tbox .ok{color:var(--ok);opacity:.7}
+#tbox .cur{background:var(--ac);color:var(--on);border-radius:5px;box-shadow:0 0 14px var(--ac)}
+#tbox .bad{background:var(--er)!important;color:#fff!important}
+#hint{color:var(--mu);margin-top:6px;min-height:1.6em;text-align:center}
+#kb{direction:ltr;display:flex;flex-direction:column;gap:5px;align-items:center}
+.row{display:flex;gap:5px}
+.k{width:clamp(22px,6.4vw,54px);height:clamp(30px,7.2vw,52px);border-radius:9px;background:var(--key);border:1px solid var(--ln);border-bottom:4px solid var(--f);display:grid;place-items:center;font-size:clamp(.72rem,2.5vw,1.15rem);position:relative}
+.k small{position:absolute;top:1px;left:3px;font-size:.55em;color:var(--mu)}
+.k.next{background:var(--f);color:#111;box-shadow:0 0 18px var(--f);transform:translateY(-2px)}
+.k.hit{background:var(--ok);color:#fff}.k.miss{background:var(--er);color:#fff}
+.k.space{width:clamp(120px,42vw,330px)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:.78rem;color:var(--mu)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;background:var(--f)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;direction:ltr}
+.bars i{flex:1;background:linear-gradient(var(--ac2),var(--ac));border-radius:4px 4px 0 0;min-height:3px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+h3{margin:0 0 8px}.mu{color:var(--mu)}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:#0009;z-index:20;padding:16px}.modal.show{display:grid}
+.big{font-size:3.4rem;font-weight:800;color:var(--ac);line-height:1.2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;gap:2px;text-align:start;background:var(--key);border:1px solid var(--ln);border-radius:14px;padding:8px 10px;cursor:pointer}
+.tile b{color:var(--ac);font-size:1.3rem}.tile span{font-size:.82rem}.tile em{font-style:normal;color:var(--ac2);font-size:.9rem}
+.tile.on{outline:2px solid var(--ac)}.tile:disabled{opacity:.45;cursor:not-allowed}
+.hero{text-align:center;padding:18px 8px 4px}.hero h1{margin:0;font-size:clamp(1.6rem,5vw,2.6rem)}.hero p{margin:6px 0 0;color:var(--mu)}
+.k.wide{width:clamp(38px,9vw,74px);font-size:.7rem}
+.gw{position:absolute;padding:2px 12px;border-radius:99px;background:var(--key);border:1px solid var(--ln);font-size:1.15rem}.gw b{color:var(--ok)}
+#garena{position:relative;height:260px;overflow:hidden;border:1px solid var(--ln);border-radius:14px;margin:8px 0;background:linear-gradient(transparent 85%,hsl(0 80% 55%/.2))}
+.gover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0008;color:#fff;font-size:1.3rem}#gin{text-align:center;min-height:1.8em;font-size:1.3rem;color:var(--ac)}
+#tbox .wr{color:var(--er);text-decoration:underline}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:420px;text-align:center;background:var(--ac);color:var(--on);padding:10px 16px;border-radius:14px;z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}#toast.show{opacity:1}
+label{display:flex;gap:6px;align-items:center}
+@media print{body>*:not(#md){display:none!important}#md{position:static;background:none;display:block}.noprint{display:none!important}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!--HEAD-->
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="index.html" style="text-decoration:none">⌨️ تایپ ده‌انگشتی</a>
+<div class="tools"><span id="dots" class="tools"></span><button class="ib" id="bMode" title="تیره / روشن"></button><button class="ib" id="bSnd" title="صدا"></button><button class="ib" id="bKb" title="نمایش کیبورد">⌨</button></div></header>
+<div class="hero"><h1>تایپ ده‌انگشتی را اصولی یاد بگیرید</h1><p>دوره‌ی کامل از پایه: ارگونومی و جای انگشت‌ها، سه ردیف حروف، اعداد و نشانه‌ها و در پایان تسلط و سرعت. هر درس با دقت ۹۰٪ به بالا درس بعدی را باز می‌کند.</p></div>
+<div class="card"><div class="tabs" id="modes"></div><div class="tabs" id="langs" style="margin-top:8px"></div><div class="tabs" id="opts" style="margin-top:8px"></div></div>
+<div class="card" id="course"></div>
+<div class="card" id="intro" style="display:none"></div>
+<div class="card" id="play">
+<div class="stats"><div><b id="wpm">۰</b><span>کلمه در دقیقه</span></div><div><b id="acc">۱۰۰٪</b><span>دقت</span></div><div><b id="err">۰</b><span>خطا</span></div><div><b id="time">۰:۰۰</b><span>زمان</span></div></div>
+<div class="pb"><i id="bar"></i></div>
+<div id="tbox"></div><div id="hint" role="status" aria-live="polite"></div>
+<div class="tabs" style="justify-content:center;margin-top:6px"><button class="main" id="bRe">شروع مجدد (Esc)</button></div>
+</div>
+<div class="card" id="game" style="display:none"><div class="stats"><div><b id="gs">۰</b><span>امتیاز</span></div><div><b id="gl">❤️❤️❤️</b><span>جان</span></div><div><b id="gv">۱</b><span>مرحله</span></div><div><b id="gb">۰</b><span>رکورد</span></div></div><div id="garena" aria-label="صحنه‌ی بازی"></div><div id="gin"></div><div class="tabs" style="justify-content:center"><button class="main" id="gGo">شروع / شروع دوباره</button></div><p class="mu" style="text-align:center;margin:6px 0 0">کلمه‌ها را قبل از رسیدن به پایین تایپ کنید؛ هر ۸ کلمه یک مرحله سخت‌تر می‌شود.</p></div>
+<div class="card" id="kbCard"><div id="kb"></div><div class="leg" id="leg"></div></div>
+<div class="card"><h3>📊 آمار و پیشرفت</h3><div id="goal" style="margin-bottom:10px"></div><div id="medals" class="tabs" style="margin-bottom:12px"></div><div id="sum" class="tabs mu" style="margin-bottom:10px"></div>
+<div class="g2"><div><div class="mu" style="margin-bottom:6px">سرعت ۲۰ تمرین اخیر</div><div class="bars" id="bars"></div></div><div><div class="mu" style="margin-bottom:6px">کلیدهای ضعیف شما</div><div id="weak" class="tabs"></div></div></div>
+<div style="margin-top:12px"><button class="chip" id="bReset">پاک کردن آمار</button></div></div>
+<div class="card"><h3>⚙️ تنظیمات</h3><div class="tabs mu" id="sets" style="gap:18px"></div></div>
+<p class="mu" style="text-align:center;font-size:.85rem">نکته: انگشتان را روی ردیف میانی بگذارید، به کیبورد نگاه نکنید و اول دقت، بعد سرعت. با کیبورد انگلیسی هم می‌توانید فارسی تمرین کنید.</p>
+</div>
+<div id="toast" role="status"></div>
+<div class="modal" id="md"><div class="card" id="mc" style="min-width:min(92vw,380px);text-align:center"></div></div>
+<script>
+const $=s=>document.querySelector(s),FD='۰۱۲۳۴۵۶۷۸۹',fd=n=>String(n).replace(/\d/g,d=>FD[d]),rnd=a=>a[Math.random()*a.length|0];
+let S={theme:'violet',mode:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',snd:1,kb:1,lang:'fa',m:'lesson',lv:0,dur:60,hist:[],ke:{},stars:{},best:0,custom:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tp10')||'{}'))}catch(e){}
+S.bd=S.bd||[];S.goal=S.goal||10;S.lay=Object.assign({fa:'iran',en:'qwerty'},S.lay);S.days=S.days||[];S.kt=S.kt||{};S.secs=S.secs||0;if(!S.v2){S.stars={};S.v2=1}
+const save=()=>{try{localStorage.setItem('tp10',JSON.stringify(S))}catch(e){}};
+const THEMES=[['violet',270],['ocean',200],['forest',150],['sunset',18],['rose',335],['gold',42]];
+const MODES=[['lesson','درس‌ها'],['words','کلمات'],['sent','جمله‌ها'],['test','آزمون زمان‌دار'],['weak','کلیدهای ضعیف'],['game','🎮 بازی کلمات'],['custom','متن دلخواه']];
+const FN=['انگشت کوچک چپ','انگشت حلقه چپ','انگشت میانی چپ','انگشت اشاره چپ','انگشت اشاره راست','انگشت میانی راست','انگشت حلقه راست','انگشت کوچک راست'];
+const ROWS=["Digit1 1 ۱ 0|Digit2 2 ۲ 1|Digit3 3 ۳ 2|Digit4 4 ۴ 3|Digit5 5 ۵ 3|Digit6 6 ۶ 4|Digit7 7 ۷ 4|Digit8 8 ۸ 5|Digit9 9 ۹ 6|Digit0 0 ۰ 7",
+"KeyQ q ض 0|KeyW w ص 1|KeyE e ث 2|KeyR r ق 3|KeyT t ف 3|KeyY y غ 4|KeyU u ع 4|KeyI i ه 5|KeyO o خ 6|KeyP p ح 7|BracketLeft [ ج 7|BracketRight ] چ 7",
+"KeyA a ش 0|KeyS s س 1|KeyD d ی 2|KeyF f ب 3|KeyG g ل 3|KeyH h ا 4|KeyJ j ت 4|KeyK k ن 5|KeyL l م 6|Semicolon ; ک 7|Quote ' گ 7",
+"KeyZ z ظ 0|KeyX x ط 1|KeyC c ز 2|KeyV v ر 3|KeyB b ذ 3|KeyN n د 4|KeyM m پ 4|Comma , و 5|Period . . 6|Slash / / 7"].map(r=>r.split('|').map(k=>{const[c,e,f,g]=k.split(' ');return{c,e,f,g:+g}}));
+const KEYS={};ROWS.flat().forEach(k=>KEYS[k.c]=k);
+ROWS.flat().forEach(k=>k.d=k.e);
+const LAYS={fa:{iran:'کیبورد: فارسی استاندارد (ISIRI 9147)'},en:{qwerty:'کیبورد: QWERTY',dvorak:'کیبورد: Dvorak',colemak:'کیبورد: Colemak'}};
+const LAYM={dvorak:{KeyQ:"'",KeyW:',',KeyE:'.',KeyR:'p',KeyT:'y',KeyY:'f',KeyU:'g',KeyI:'c',KeyO:'r',KeyP:'l',BracketLeft:'/',BracketRight:'=',KeyA:'a',KeyS:'o',KeyD:'e',KeyF:'u',KeyG:'i',KeyH:'d',KeyJ:'h',KeyK:'t',KeyL:'n',Semicolon:'s',Quote:'-',KeyZ:';',KeyX:'q',KeyC:'j',KeyV:'k',KeyB:'x',KeyN:'b',KeyM:'m',Comma:'w',Period:'v',Slash:'z'},
+colemak:{KeyE:'f',KeyR:'p',KeyT:'g',KeyY:'j',KeyU:'l',KeyI:'u',KeyO:'y',KeyP:';',KeyS:'r',KeyD:'s',KeyF:'t',KeyG:'d',KeyJ:'n',KeyK:'e',KeyL:'i',Semicolon:'o',KeyN:'k'}};
+// حروف و نشانه‌های Shift در ISIRI 9147 (برگرفته از جدول رسمی استاندارد)
+const FS={KeyH:'آ',KeyC:'ژ',KeyS:'ئ',KeyA:'ؤ',Digit7:'،',Quote:'؛',Slash:'؟',KeyK:'»',KeyL:'«'};
+const WSH={fa:['آب','آسمان','آموزش','آینده','آرام','ژاله','مژه','مسئله']},SSH={fa:['آیا امروز تمرین کرده ای؟','آب و آسمان زیبا است.','سلام، حال شما چطور است؟']};
+function applyLay(){const m=LAYM[S.lay.en]||{};ROWS.flat().forEach(k=>{k.e=m[k.c]||k.d})}
+const lk=(L,s)=>L==='en'?[...s].map(c=>{const k=ROWS.flat().find(x=>x.d===c);return k?k.e:c}).join(''):s;
+const STG=['پایه و اصول','ردیف میانی','ردیف بالا','ردیف پایین','اعداد و نشانه‌ها','Shift و حروف ویژه','تسلط و سرعت'].map((x,i)=>'مرحله '+fd(i+1)+' · '+x);
+// [مرحله، حروف فارسی، حروف انگلیسی، عنوان، راهنما، نوع: info|rev|words|sent|test]
+/*LESSONS*/
+/*END*/;
+const LS=()=>LES_ALL.filter(d=>!d[6]||d[6]===S.lang);
+function weakKeys(L,set,n){const sc={};for(const k in S.ke)sc[k]=(sc[k]||0)+S.ke[k]*3;for(const k in S.kt){const o=S.kt[k];if(o.n>=5)sc[k]=(sc[k]||0)+Math.max(0,o.ms/o.n-350)/100}return Object.entries(sc).filter(([k])=>k!==' '&&set.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]).join('')}
+const MINW=n=>Math.min(30,4+n),unl=n=>n===0||S.stars[S.lang+(n-1)]>0;
+const isT=()=>S.m==='test'||(S.m==='lesson'&&LS()[S.lv][5]==='test'),isInfo=()=>S.m==='lesson'&&LS()[S.lv][5]==='info',DUR=()=>S.m==='test'?S.dur:60;
+function pw(L,set,nw,n,real){const pool=real?WORDS[L].filter(x=>[...x].every(c=>set.includes(c))):[],w=[];for(let k=0;k<n;k++){if(pool.length>3&&Math.random()<.45){w.push(rnd(pool));continue}let c=2+(Math.random()*4|0),s='';for(let j=0;j<c;j++)s+=rnd(Math.random()<.5&&nw?nw:set);w.push(s)}return w.join(' ')}
+function streak(){let n=0,d=new Date();if(!S.days.includes(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n}
+function course(){const L=S.lang,C=$('#course'),fa=L==='fa';while(!unl(S.lv))S.lv--;C.style.display='';
+ const dn=LS().filter((_,n)=>S.stars[L+n]>0).length;
+ let h=`<h3>🗺️ مسیر یادگیری · ${fd(dn)} از ${fd(LS().length)} درس</h3><div class="pb"><i style="width:${dn/LS().length*100}%"></i></div>`;
+ STG.forEach((g,s)=>{if(!LS().some(d=>d[0]===s))return;h+=`<div class="mu" style="margin:10px 0 6px">${g}</div><div class="tiles">`;LS().forEach((d,n)=>{if(d[0]!==s)return;const u=unl(n),st=S.stars[L+n]||0;h+=`<button class="tile${S.lv===n?' on':''}" ${u?`data-lv="${n}"`:'disabled'}><b>${fd(n+1)}</b><span>${d[3]}</span><em>${u?('★'.repeat(st)||'·'):'🔒'}</em></button>`});h+='</div>'});C.innerHTML=h;
+ const d=LS()[S.lv],k=lk(L,d[fa?1:2]),info=d[5]==='info',I=$('#intro');I.style.display='';$('#play').style.display=info?'none':'';
+ I.innerHTML=`<b>درس ${fd(S.lv+1)}: ${d[3]}</b> ${k?`<span class="chip" style="margin-inline-start:6px">${[...k].join(' ')}</span>`:''}<p style="margin:8px 0">${d[4]}</p>`+(info?`<button class="main" data-act="info">فهمیدم، درس بعد ←</button>`:`<div class="mu" style="font-size:.9rem">🎯 هدف: دقت حداقل ۹۰٪ و سرعت حداقل ${fd(MINW(S.lv))} کلمه در دقیقه</div>`)}
+const WORDS={fa:"من تو او ما شما کتاب مدرسه دانش زندگی دوست خانه شهر باران درخت پنجره ستاره دریا کوه جاده سفر خورشید ماه نوشتن خواندن یادگیری تمرین سرعت دقت صبر امید زمان کار بازی موسیقی عکس رنگ نان چای گل پرنده ماهی راه شب روز صبح عصر فردا امروز دانشگاه برنامه کامپیوتر صفحه کلید تایپ سریع درست خوب بزرگ کوچک زیبا سلام ایران مهربان درس نمره پیام سبز سفید سیاه وقت دقیق".split(' '),
+en:"the quick brown fox jumps over lazy dog typing keyboard finger practice speed accuracy home row focus rhythm learn simple steady skill daily progress type fast clean smooth code light night world stream river mountain garden window planet silver bridge cloud paper music story dream travel ocean forest letter yellow orange master target focus".split(' ')};
+const SENT={fa:["تمرین مداوم کلید موفقیت است.","هر روز کمی تمرین کن.","دقت از سرعت مهم تر است.","انگشتان خود را روی ردیف میانی بگذارید.","به صفحه نگاه نکن و فقط تایپ کن.","صبر و تلاش همیشه نتیجه می دهد.","کتاب بهترین دوست انسان است.","با هر خطا چیزی یاد می گیری.","ایران سرزمین شعر و موسیقی است.","امروز از دیروز بهتر خواهم بود.","هر حرف یک قدم تا مهارت است.","با تمرین روزانه سرعت تو بیشتر می شود.","درخت بلند از دانه ای کوچک می روید.","زندگی را باید با صبر و دقت ساخت."],
+en:["practice makes progress every single day","keep your fingers on the home row","accuracy first and speed will follow","the quick brown fox jumps over the lazy dog","do not look at the keys while you type","small steps every day lead to big results","a steady rhythm beats a fast start","consistency is the secret of every great typist"]};
+let text='',i=0,ok=0,er=0,act=false,st=false,t0=0,tm,BYC={},lastT=0;
+const norm=c=>c==='ي'?'ی':c==='ك'?'ک':c;
+function gen(){const L=S.lang,m=S.m;
+ if(m==='lesson'){const D=LS()[S.lv],ty=D[5],ix=L==='fa'?1:2,WL=D[0]>=5?WORDS[L].concat(WSH[L]||[]):WORDS[L],SL=D[0]>=5?SENT[L].concat(SSH[L]||[]):SENT[L],all=LS().slice(0,S.lv+1).map(x=>lk(L,x[ix])).join('');if(ty==='info')return 'a';if(ty==='cap')return Array.from({length:22},()=>{const w=rnd(WORDS.en);return w[0].toUpperCase()+w.slice(1)}).join(' ');if(ty==='capsent')return Array.from({length:3},()=>{const s=rnd(SENT.en);return s[0].toUpperCase()+s.slice(1)+'.'}).join(' ');if(ty==='words')return Array.from({length:25},()=>rnd(WL)).join(' ');if(ty==='sent')return Array.from({length:3},()=>rnd(SL)).join(' ');if(ty==='test')return Array.from({length:160},()=>rnd(WL)).join(' ');return pw(L,all,(ty==='rev'?'':lk(L,D[ix]))+weakKeys(L,all,2),28,1)}
+ if(m==='weak'){const al=new Set(ROWS.flat().map(k=>L==='fa'?k.f:k.e)),ws=weakKeys(L,[...al].join(''),5);return ws?pw(L,[...al].join(''),ws,30,0):Array.from({length:25},()=>rnd(WORDS[L])).join(' ')}
+ if(m==='words')return Array.from({length:25},()=>rnd(WORDS[L])).join(' ');
+ if(m==='sent')return Array.from({length:3},()=>rnd(SENT[L])).join(' ');
+ if(m==='test')return Array.from({length:160},()=>rnd(WORDS[L])).join(' ');
+ const al=new Set(ROWS.flat().map(k=>L==='fa'?k.f:k.e));al.add(' ');
+ const t=[...S.custom.replace(/\s+/g,' ').trim()].map(c=>L==='fa'?norm(c):c.toLowerCase()).filter(c=>al.has(c)).join('');
+ return t||(L==='fa'?'متن دلخواه خود را بنویسید':'write your own text');}
+function ui(){
+ $('#modes').innerHTML=MODES.map(([k,n])=>`<button class="chip${S.m===k?' on':''}" data-m="${k}">${n}</button>`).join('');
+ $('#langs').innerHTML=[['fa','فارسی'],['en','English']].map(([k,n])=>`<button class="chip${S.lang===k?' on':''}" data-l="${k}">${n}</button>`).join('');
+ {const L=S.lang;$('#langs').insertAdjacentHTML('beforeend','<select id="layS" aria-label="نوع کیبورد">'+Object.entries(LAYS[L]).map(([k,v])=>`<option value="${k}"${S.lay[L]===k?' selected':''}>${v}</option>`).join('')+'</select>')}let o='';
+ if(S.m==='lesson')course();else{$('#course').style.display='none';$('#intro').style.display='none';$('#play').style.display=S.m==='game'?'none':''}$('#game').style.display=S.m==='game'?'':'none';
+ if(S.m==='test')o=[30,60,120].map(d=>`<button class="chip${S.dur===d?' on':''}" data-d="${d}">${fd(d)} ثانیه</button>`).join('');
+ if(S.m==='custom')o=`<textarea id="ct" placeholder="متن خود را اینجا بچسبانید...">${S.custom}</textarea><button class="main" id="bGo">شروع</button>`;
+ $('#opts').innerHTML=o;$('#opts').style.display=o?'flex':'none';
+ $('#dots').innerHTML=THEMES.map(([n,h])=>`<button class="dot${S.theme===n?' on':''}" style="--d:${h}" data-th="${n}" title="${n}"></button>`).join('');
+ const D=document.documentElement;D.dataset.theme=S.theme;D.dataset.mode=S.mode;
+ $('#bMode').textContent=S.mode==='dark'?'☀️':'🌙';$('#bSnd').textContent=S.snd?'🔊':'🔇';$('#kbCard').style.display=S.kb?'':'none';setsUi();}
+function buildKb(){const fa=S.lang==='fa';BYC={};ROWS.flat().forEach(k=>{BYC[fa?k.f:k.e]=k;if(!fa&&/[a-z]/.test(k.e))BYC[k.e.toUpperCase()]={...k,sh:1}});if(fa)for(const c in FS)BYC[FS[c]]={...KEYS[c],sh:1};
+ $('#kb').innerHTML=ROWS.map((r,ri)=>`<div class="row" style="margin-inline-start:${[0,10,22,0][ri]}px">`+r.map(k=>`<div class="k" data-c="${k.c}" style="--f:hsl(${k.g*45+10} 78% 60%)">${fa?k.f:k.e.toUpperCase()}<small>${fa?k.e.toUpperCase():k.f}</small></div>`).join('')+'</div>').join('')+`<div class="row"><div class="k space" data-c="Space" style="--f:hsl(0 0% 60%)">${fa?'فاصله':'Space'}</div></div>`;
+ {const br=$('#kb').querySelectorAll('.row')[3];br.insertAdjacentHTML('afterbegin','<div class="k wide" data-c="ShiftLeft" style="--f:#888">⇧ Shift</div>');br.insertAdjacentHTML('beforeend','<div class="k wide" data-c="ShiftRight" style="--f:#888">Shift ⇧</div>')}
+ $('#leg').innerHTML=FN.map((n,g)=>`<span style="--f:hsl(${g*45+10} 78% 60%)"><i></i>${n}</span>`).join('');}
+function begin(){clearInterval(tm);gameStop();if(S.m==='game')return gameStart();text=gen();i=ok=er=0;lastT=0;act=true;st=false;
+ const b=$('#tbox');b.dir=S.lang==='fa'?'rtl':'ltr';b.innerHTML=[...text].map(c=>`<span>${c}</span>`).join('');b.scrollTop=0;
+ $('#md').classList.remove('show');upd(0);mark();}
+function mark(){const sp=$('#tbox').children;if(i>0&&sp[i-1].className!=='wr')sp[i-1].className='ok';const c=sp[i];if(c){c.className='cur';$('#tbox').scrollTop=Math.max(0,c.offsetTop-$('#tbox').clientHeight/3)}
+ document.querySelectorAll('.k.next').forEach(e=>e.classList.remove('next'));const w=text[i];if(w===undefined)return;
+ const k=w===' '?{c:'Space',g:-1}:BYC[w],sh=k&&k.sh;if(!k){$('#hint').textContent='';return}
+ const el=document.querySelector(`.k[data-c="${k.c}"]`);if(el)el.classList.add('next');if(sh){const s=document.querySelector('.k[data-c="'+(k.g<4?'ShiftRight':'ShiftLeft')+'"]');if(s)s.classList.add('next')}
+ $('#hint').textContent=`بعدی: «${w===' '?'فاصله':w}» — ${k.g<0?'انگشت شست':FN[k.g]}${sh?' + Shift':''}`;}
+function upd(s){const sec=Math.max(s,.5);$('#wpm').textContent=fd(Math.round(ok/5/(sec/60)));$('#acc').textContent=fd(Math.round(ok/Math.max(1,ok+er)*100))+'٪';$('#err').textContent=fd(er);
+ const t=isT()?Math.max(0,DUR()-s):s;$('#time').textContent=fd(Math.floor(t/60))+':'+fd(String(Math.floor(t%60)).padStart(2,'0'));
+ $('#bar').style.width=Math.min(100,(isT()?s/DUR():i/text.length)*100)+'%';}
+function tick(){const s=(performance.now()-t0)/1000;if(isT()&&s>=DUR())return finish(DUR());upd(s)}
+let ac;function beep(f,d){if(!S.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+function flash(code,cl){const el=document.querySelector(`.k[data-c="${code}"]`);if(!el)return;el.classList.add(cl);setTimeout(()=>el.classList.remove(cl),130)}
+function finish(sec){clearInterval(tm);act=false;sec=sec||Math.max(1,(performance.now()-t0)/1000);
+ const w=Math.round(ok/5/(sec/60)),a=Math.round(ok/Math.max(1,ok+er)*100);upd(sec);
+ const pass=a>=90&&w>=MINW(S.lv),stars=S.m==='lesson'?(pass?(a>=98?3:a>=94?2:1):0):(a>=98?3:a>=94?2:a>=85?1:0);let rec=false;
+ if(ok>5){S.hist.push({w,a});S.hist=S.hist.slice(-60);const td=new Date().toLocaleDateString('en-CA');if(!S.days.includes(td))S.days.push(td);S.days=S.days.slice(-400);S.secs+=sec;S.today=S.today&&S.today.d===td?S.today:{d:td,s:0};S.today.s+=sec;if(w>S.best){S.best=w;rec=true}
+  if(S.m==='lesson'&&pass){const k=S.lang+S.lv;S.stars[k]=Math.max(S.stars[k]||0,stars)}}
+ badges();save();ui();renderStats();
+ const rate=w<15?'شروع خوبی بود، ادامه بدهید 🌱':w<30?'در حال پیشرفت هستید 🚀':w<45?'سرعت متوسط به بالا 👏':w<65?'تایپیست حرفه‌ای 🔥':'فوق‌العاده سریع ⚡';
+ const nxt=S.m==='lesson'&&pass&&S.lv<LS().length-1;
+ $('#mc').innerHTML=`<div class="mu">نتیجه</div><div class="big">${fd(w)}</div><div class="mu">کلمه در دقیقه</div><div style="font-size:1.6rem;margin:6px">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>دقت ${fd(a)}٪ · خطا ${fd(er)} · زمان ${fd(Math.round(sec))} ثانیه</p><p>${S.m==='lesson'?(pass?'✅ درس را با موفقیت گذراندید! ':'❌ برای قبولی دقت ۹۰٪ و سرعت '+fd(MINW(S.lv))+' لازم است؛ دوباره امتحان کنید. '):''}${rec?'🏆 رکورد جدید! ':''}${rate}</p><div class="tabs" style="justify-content:center"><button class="main" data-act="again">دوباره (Enter)</button>${nxt?'<button class="chip" data-act="next">درس بعدی</button>':''}</div>`;
+ $('#md').classList.add('show');}
+addEventListener('keydown',e=>{
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ if(e.key==='Escape'){begin();return}
+ if($('#md').classList.contains('show')){if(e.key==='Enter')begin();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;if(S.m==='game'){gameKey(e);return}if(!act||isInfo())return;
+ let ch=e.key;const k=KEYS[e.code];if(!k&&ch.length!==1)return;
+ if(S.lang==='fa')ch=k?(e.shiftKey&&FS[e.code]?FS[e.code]:k.f):norm(ch);else if(k)ch=e.shiftKey&&/[a-z]/.test(k.e)?k.e.toUpperCase():k.e;
+ e.preventDefault();
+ if(!st){st=true;t0=performance.now();tm=setInterval(tick,200)}
+ const want=text[i];
+ if(ch===want){const nw=performance.now();if(lastT&&nw-lastT<2500&&want!==' '){const o=S.kt[want]||(S.kt[want]={n:0,ms:0});o.n++;o.ms+=nw-lastT}lastT=nw;i++;ok++;beep(720,.04);flash(e.code,'hit');mark();if(i>=text.length)finish()}
+ else{er++;S.ke[want]=(S.ke[want]||0)+1;beep(160,.12);flash(e.code,'miss');const c=$('#tbox').children[i];c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),180);if(S.cont){c.className='wr';i++;mark();if(i>=text.length)finish()}}
+});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;t.blur();const d=t.dataset;
+ if(d.m){S.m=d.m}else if(d.l){S.lang=d.l;buildKb()}else if(d.lv!==undefined){S.lv=+d.lv}else if(d.d){S.dur=+d.d}
+ else if(d.th){S.theme=d.th;save();ui();return}
+ else if(d.act==='next'){S.lv++}else if(d.act==='info'){S.stars[S.lang+S.lv]=3;S.lv++}else if(d.act==='again'){}else if(d.act==='close'){$('#md').classList.remove('show');return}else if(t.id==='bCert'){cert();return}
+ else if(t.id==='bMode'){S.mode=S.mode==='dark'?'light':'dark';save();ui();return}
+ else if(t.id==='bSnd'){S.snd=S.snd?0:1;save();ui();return}
+ else if(t.id==='bKb'){S.kb=S.kb?0:1;save();ui();return}
+ else if(t.id==='bReset'){if(confirm('همه‌ی آمار پاک شود؟')){S.hist=[];S.ke={};S.kt={};S.stars={};S.best=0;save();ui();renderStats()}return}
+ else if(t.id!=='bRe'&&t.id!=='bGo'&&t.id!=='gGo')return;
+ save();ui();begin();});
+document.addEventListener('change',e=>{if(e.target.id==='goalS'){S.goal=+e.target.value;save();renderStats()}if(e.target.id==='fsS'){S.fs=+e.target.value;save();setsUi()}if(e.target.id==='ctS'){S.cont=+e.target.value;save()}if(e.target.id==='layS'){S.lay[S.lang]=e.target.value;save();applyLay();buildKb();ui();begin()}});
+document.addEventListener('input',e=>{if(e.target.id==='ct'){S.custom=e.target.value;save()}});
+const todayStr=()=>new Date().toLocaleDateString('en-CA'),todayMin=()=>(S.today&&S.today.d===todayStr()?S.today.s:0)/60;
+const done=L=>LES_ALL.filter(d=>!d[6]||d[6]===L).every((_,n)=>S.stars[L+n]>0);
+const BADGES=[['🌱','اولین درس',()=>Object.keys(S.stars).some(k=>S.stars[k]>0)],['🔥','۳ روز پیاپی',()=>streak()>=3],['⚡','۷ روز پیاپی',()=>streak()>=7],['🎯','دقت ۹۸٪ با سرعت ۱۵+',()=>S.hist.some(x=>x.a>=98&&x.w>=15)],['🚀','۳۰ کلمه در دقیقه',()=>S.best>=30],['🏎️','۵۰ کلمه در دقیقه',()=>S.best>=50],['🎮','بازی: ۵۰۰ امتیاز',()=>(S.gbest||0)>=500],['⏱️','رسیدن به هدف روزانه',()=>todayMin()>=S.goal],['📚','پایان مسیر فارسی',()=>done('fa')],['📚','پایان مسیر انگلیسی',()=>done('en')]];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3500)}
+function badges(){const n=[];BADGES.forEach((b,i)=>{if(!S.bd.includes(i)&&b[2]()){S.bd.push(i);n.push(b)}});if(n.length){save();toast('🏅 مدال جدید: '+n.map(b=>b[0]+' '+b[1]).join('، '))}}
+function goalUi(){const g=S.goal,m=todayMin();$('#goal').innerHTML=`<div>🎯 هدف امروز: ${fd(Math.floor(Math.min(g,m)))} از <select id="goalS" aria-label="هدف روزانه">${[5,10,15,20,30].map(x=>`<option value="${x}"${x===g?' selected':''}>${fd(x)}</option>`).join('')}</select> دقیقه</div><div class="pb"><i style="width:${Math.min(100,m/g*100)}%"></i></div>`;
+ $('#medals').innerHTML=BADGES.map((b,i)=>`<span class="chip" style="${S.bd.includes(i)?'':'opacity:.35'}">${b[0]} ${b[1]}</span>`).join('')+(done(S.lang)?'<button class="main" id="bCert">🎓 دریافت گواهی</button>':'')}
+function cert(){const L=S.lang,h=S.hist,avg=h.length?Math.round(h.reduce((s,x)=>s+x.a,0)/h.length):0;
+ $('#mc').innerHTML=`<div id="cert" style="border:3px double var(--ac);border-radius:16px;padding:22px"><div style="font-size:2.4rem">🎓</div><h2>گواهی پایان دوره‌ی تایپ ده‌انگشتی</h2><p>گواهی می‌شود که</p><p><input id="cn" placeholder="نام و نام خانوادگی" style="font:inherit;text-align:center;font-size:1.3rem;background:transparent;border:0;border-bottom:2px solid var(--ac);color:inherit;width:80%"></p><p>مسیر کامل آموزش تایپ ${L==='fa'?'فارسی':'انگلیسی'} را با موفقیت گذرانده است.</p><p>بهترین سرعت: ${fd(S.best)} کلمه در دقیقه · میانگین دقت: ${fd(avg)}٪</p><p class="mu">${new Date().toLocaleDateString('fa-IR')}</p></div><div class="tabs noprint" style="justify-content:center;margin-top:12px"><button class="main" onclick="window.print()">چاپ / ذخیره PDF</button><button class="chip" data-act="close">بستن</button></div>`;$('#md').classList.add('show')}
+function setsUi(){document.documentElement.style.setProperty('--fs',S.fs||1);$('#sets').innerHTML=`<label>اندازه‌ی متن <select id="fsS">${[[.85,'کوچک'],[1,'متوسط'],[1.25,'بزرگ'],[1.5,'خیلی بزرگ']].map(([v,n])=>`<option value="${v}"${(S.fs||1)==v?' selected':''}>${n}</option>`).join('')}</select></label><label>هنگام خطا <select id="ctS"><option value="0"${S.cont?'':' selected'}>توقف روی کلید درست</option><option value="1"${S.cont?' selected':''}>ادامه با علامت خطا</option></select></label>`}
+// بازی کلمات در حال سقوط
+let G={on:0,w:[],buf:'',s:0,l:3,v:1,n:0,cd:0,iv:0};
+const kc=e=>{const k=KEYS[e.code];return k?(S.lang==='fa'?k.f:k.e):null};
+function gameStop(){clearInterval(G.iv);G.on=0}
+function gameStart(){gameStop();$('#md').classList.remove('show');G={on:1,w:[],buf:'',s:0,l:3,v:1,n:0,cd:0,iv:setInterval(gameTick,50)};gameUi()}
+function gameEnd(){G.on=0;clearInterval(G.iv);if(G.s>(S.gbest||0))S.gbest=G.s;save();badges();gameUi()}
+function gameUi(){$('#gs').textContent=fd(G.s);$('#gl').textContent='❤️'.repeat(G.l)||'💀';$('#gv').textContent=fd(G.v);$('#gb').textContent=fd(S.gbest||0);const A=$('#garena'),fa=S.lang==='fa';A.dir=fa?'rtl':'ltr';
+ A.innerHTML=G.w.map(o=>{const m=G.buf&&o.t.startsWith(G.buf);return`<span class="gw" style="top:${o.y}px;${fa?'right':'left'}:${o.x}%"><b>${m?G.buf:''}</b>${m?o.t.slice(G.buf.length):o.t}</span>`}).join('')+(G.on?'':`<div class="gover"><div>پایان بازی! امتیاز ${fd(G.s)}<br>Enter برای شروع دوباره</div></div>`);$('#gin').textContent=G.buf}
+function gameTick(){const L=S.lang;G.cd-=50;if(G.cd<=0){const p=WORDS[L].filter(x=>x.length<=G.v+4),t=rnd(p.length?p:WORDS[L]);G.w.push({t,x:Math.random()*65,y:0});G.cd=Math.max(900,2300-G.v*160)}
+ const sp=.8+G.v*.3;G.w.forEach(o=>o.y+=sp);const out=G.w.filter(o=>o.y>230);if(out.length){G.w=G.w.filter(o=>o.y<=230);G.l-=out.length;G.buf='';if(G.l<=0){G.l=0;return gameEnd()}}gameUi()}
+function gameKey(e){if(!G.on){if(e.key==='Enter')gameStart();return}const c=kc(e);if(c===null)return;e.preventDefault();
+ let b=G.buf+c,m=G.w.filter(o=>o.t.startsWith(b));if(!m.length){b=c;m=G.w.filter(o=>o.t.startsWith(c))}
+ if(!m.length){G.buf='';beep(160,.1);return gameUi()}G.buf=b;beep(720,.04);const hit=m.find(o=>o.t===b);
+ if(hit){G.w=G.w.filter(o=>o!==hit);G.s+=b.length*10*G.v;G.n++;G.buf='';if(G.n%8===0)G.v++}gameUi()}
+function renderStats(){goalUi();const h=S.hist,l=h.slice(-20),avg=h.length?Math.round(h.reduce((s,x)=>s+x.a,0)/h.length):0,mx=Math.max(10,...l.map(x=>x.w));
+ $('#sum').innerHTML=`<span>🏆 بهترین: ${fd(S.best)}</span><span>· 🎯 میانگین دقت: ${fd(avg)}٪</span><span>· ✅ تمرین‌ها: ${fd(h.length)}</span><span>· 🔥 روز پیاپی: ${fd(streak())}</span><span>· ⏱ ${fd(Math.round(S.secs/60))} دقیقه تمرین</span>`;
+ $('#bars').innerHTML=l.length?l.map(x=>`<i style="height:${x.w/mx*100}%" title="${x.w}"></i>`).join(''):'<span class="mu">هنوز تمرینی ثبت نشده</span>';
+ const wk=Object.entries(S.ke).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ $('#weak').innerHTML=wk.length?wk.map(([k,n])=>`<span class="chip">${k===' '?'فاصله':k} · ${fd(n)}</span>`).join(''):'<span class="mu">هنوز خطایی ثبت نشده 🎉</span>';const sl=Object.entries(S.kt).filter(([k,o])=>o.n>=5).map(([k,o])=>[k,Math.round(o.ms/o.n)]).sort((a,b)=>b[1]-a[1]).slice(0,6);if(sl.length)$('#weak').innerHTML+='<div class="mu" style="width:100%;margin-top:8px">کندترین کلیدها (میلی‌ثانیه)</div>'+sl.map(([k,v])=>`<span class="chip">${k} · ${fd(v)}</span>`).join('');}
+applyLay();ui();buildKb();renderStats();begin();
+if(matchMedia('(pointer:coarse)').matches)$('.hero').insertAdjacentHTML('beforeend','<p class="chip" style="display:inline-block;margin-top:8px">📱 برای تمرین به کیبورد فیزیکی (USB یا بلوتوث) نیاز دارید.</p>');
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>

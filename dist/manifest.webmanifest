@@ -1,0 +1,18 @@
+{
+  "name": "تایپ ده‌انگشتی",
+  "short_name": "تایپ ده‌انگشتی",
+  "description": "آموزش اصولی تایپ ده‌انگشتی فارسی و انگلیسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./learn.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14102b",
+  "theme_color": "#6d4aff",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

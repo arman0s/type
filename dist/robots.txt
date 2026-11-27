@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arman0s.github.io/Typing/sitemap.xml

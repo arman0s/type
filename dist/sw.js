@@ -1,0 +1,5 @@
+// نسخه‌ی کش خودکار با هر build عوض می‌شود
+const V='typing-3d7cafea',ASSETS=["./", ".nojekyll", "articles/index.html", "articles/persian-keyboard.html", "articles/posture.html", "articles/ten-finger-basics.html", "assets/site.css", "courses.html", "fonts/Vazirmatn.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "learn.html", "manifest.webmanifest", "og.png", "robots.txt", "sitemap.xml"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const c=n.clone();caches.open(V).then(x=>x.put(e.request,c));return n}).catch(()=>caches.match('index.html'))))});
